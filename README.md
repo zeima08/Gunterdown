@@ -6,7 +6,12 @@
 
 <p align="center">
   Un éditeur Markdown multilingue, directement dans votre terminal.<br>
-  Écrit en Python, utilisable hors ligne, sans dépendance Python externe.
+  Écrit en Rust, compilable en un binaire autonome, utilisable hors ligne.
+</p>
+
+<p align="center">
+  Version actuelle : <strong>0.10.1</strong> ·
+  <a href="CHANGES.md">Historique des versions</a>
 </p>
 
 <p align="center">
@@ -25,31 +30,41 @@ proposés dans ces cinq langues.
 
 - **Édition** : coloration Markdown, annuler/rétablir, sélection avec
   Shift+flèches, presse-papiers interne, indentation et retour à la ligne visuel.
-- **Documents** : arborescence, plusieurs buffers, fichiers récents, recherche
-  et remplacement avec expressions régulières, recherche dans les fichiers.
+- **Documents** : arborescence optionnelle (F9), plusieurs buffers, fichiers
+  récents, recherche et remplacement avec expressions régulières, recherche
+  dans les fichiers.
 - **Articles** : modèles avec front-matter, sommaire, structures Markdown et
   vérification des liens internes et des blocs ouverts.
 - **Aide à la rédaction** : dictionnaires embarqués, détection de langue par
   paragraphe et suggestions près du curseur.
-- **Personnalisation** : sept thèmes, langue d’interface indépendante de la
-  langue de rédaction et raccourcis configurables.
+- **Code** : mode code dédié pour Rust, Python, C, C++, JavaScript,
+  TypeScript, Go, Java, C#, Ruby, PHP, Lua, Kotlin, Swift, Shell, SQL, HTML,
+  CSS, JSON, YAML et TOML, avec coloration syntaxique, auto-paires, indentation
+  et exécution/compilation depuis F4.
+- **Interface** : barre de menus et barre d’état inspirées de Microsoft Edit,
+  dialogues centrés, arborescence optionnelle (F9 ou `--tree`) et palette de
+  commandes `Ctrl+P`.
+- **Personnalisation** : onze thèmes dont les quatre saveurs Catppuccin, langue
+  d’interface indépendante de la langue de rédaction et raccourcis configurables.
 - **Enregistrement** : sauvegarde atomique et récupération après incident.
 - **Export** : HTML autonome intégré ; EPUB et PDF avec des outils facultatifs.
 
 ## Démarrage rapide
 
-Il vous faut **Python 3.9 ou plus récent avec `curses`**, ainsi qu’un terminal
-**UTF-8**, sous Linux, macOS, BSD ou WSL.
+Il vous faut **Rust 1.75 ou plus récent** pour compiler, ainsi qu’un terminal
+**UTF-8** sous Linux ou macOS. Les paquets Linux produits embarquent un binaire
+statique et ne demandent aucune dépendance Python à l’exécution.
 
 Depuis le dépôt :
 
 ```sh
+cargo build --release
 ./gunterdown
 ./gunterdown mon_article.md
 ```
 
-Autre lanceur disponible : `python3 bin/gunterdown.py mon_article.md`.
-Aucun paquet Python supplémentaire n’est nécessaire.
+Le lanceur `./gunterdown` exécute le binaire construit dans `target/`. La
+commande `make build` est un raccourci pour `cargo build --release`.
 
 ### Un premier lancement à votre rythme
 
@@ -78,6 +93,10 @@ l’éditeur directement. L’option `--new` conserve sa demande explicite de mo
 | Ouvrir un fichier                | `Ctrl+O`  |
 | Changer de buffer                | `Alt+B`   |
 | Rechercher                       | `Ctrl+W`  |
+| Palette de commandes             | `Ctrl+P`  |
+| Basculer le mode Code            | `Alt+G`   |
+| Exécuter / compiler du code      | `F4`      |
+| Afficher l’arborescence          | `F9`      |
 | Insérer un modèle d’article      | `Alt+T`   |
 | Choisir la langue de rédaction   | `Alt+L`   |
 | Choisir la langue de l’interface | `Alt+U`   |
@@ -85,6 +104,15 @@ l’éditeur directement. L’option `--new` conserve sa demande explicite de mo
 
 Tous les raccourcis sont décrits dans le [manuel d’utilisation](USAGE.md),
 également accessible avec `F1` ; `Alt+H` affiche leur liste.
+
+## Logo et identité
+
+Le fichier `gunterdown.png` est le logo officiel de Gunterdown. Il est affiché
+en demi-blocs colorés dans l’écran d’accueil et la fenêtre **À propos**, avec
+un repli monochrome dans les terminaux sans couleur. Les icônes dérivées
+(`assets/icons/`) sont installées par `install.sh` et intégrées aux paquets
+`.deb`, `.rpm` et `.AppImage`, avec l’entrée de bureau
+`assets/gunterdown.desktop`.
 
 ## Installation
 
@@ -94,9 +122,12 @@ Tous les raccourcis sont décrits dans le [manuel d’utilisation](USAGE.md),
 ./install.sh
 ```
 
-Le script installe `gunterdown` dans `~/.local/bin` et ses ressources dans
-`~/.local/share/gunterdown`. Ajoutez `~/.local/bin` à votre `PATH` si nécessaire.
-L’installation est isolée et le script refuse une installation déjà présente.
+Le script installe le binaire `gunterdown` dans `~/.local/bin`, l’entrée de
+bureau, les icônes et la page de manuel. Les licences et le script de
+désinstallation sont placés dans `~/.local/share/gunterdown`. Ajoutez
+`~/.local/bin` à votre `PATH` si nécessaire. L’installation est isolée et le
+script refuse une installation déjà présente. Construisez d’abord le binaire
+avec `cargo build --release`.
 
 Un autre préfixe peut être choisi :
 
@@ -118,23 +149,26 @@ La désinstallation demande confirmation et conserve la configuration utilisateu
 
 ```sh
 make build
-./dist/gunterdown mon_article.md
+./gunterdown mon_article.md
 
-# Installer le wheel produit
-python3 -m pip install dist/gunterdown-0.7.0-py3-none-any.whl
+# Construire les paquets Linux dans dist/
+make packages
 
-# Construire un paquet Debian (nécessite dpkg-deb)
-make build-deb
+# Ou format par format
+./scripts/build-deb.sh
+./scripts/build-rpm.sh
+APPIMAGETOOL=/chemin/vers/appimagetool ./scripts/build-appimage.sh
 ```
 
-`make build` fonctionne hors ligne et produit une archive Python exécutable,
-un wheel et une archive source dans `dist/`. Le fichier `dist/gunterdown`
-embarque le code, les dictionnaires et le manuel ; la machine qui l’exécute
-reste tenue de disposer de Python 3.9+ et de `curses`.
-
-L’installation avec `python3 -m pip install .` est aussi possible et utilise
-setuptools pour construire le paquet. Ces commandes ne publient rien sur
-PyPI, AUR ou Homebrew.
+`make build` produit le binaire Rust dans `target/`. Les paquets sont construits
+pour `x86_64-unknown-linux-musl` par défaut (binaire statique) et déposés dans
+`dist/` : `gunterdown_<version>-1_amd64.deb`, `gunterdown-<version>-1.x86_64.rpm`
+et `gunterdown-<version>-x86_64.AppImage`. Les scripts de paquetage utilisent
+`cargo-deb`, `cargo-generate-rpm` et `appimagetool` ; ils ne publient rien sur
+les dépôts. La variable `TARGET` permet de choisir une autre cible Rust, et
+`APPIMAGETOOL` de désigner l’outil AppImage. Pour le paquetage :
+`rustup target add x86_64-unknown-linux-musl`, puis
+`cargo install cargo-deb cargo-generate-rpm` et l’installation d’`appimagetool`.
 
 ### Outils facultatifs
 
@@ -146,6 +180,11 @@ PyPI, AUR ou Homebrew.
 
 Ces outils ne sont pas installés par les scripts. L’édition, l’autocomplétion
 et l’export HTML intégré fonctionnent sans eux.
+
+Le mode Code utilise les outils présents sur la machine pour `F4` : `rustc`,
+`cc`/`gcc`/`clang`, `c++`/`g++`/`clang++`, `python3`, `node`/`tsx`/`deno`/`bun`,
+`go`, `java`, `dotnet`, `ruby`, `php`, `lua`, `kotlin`, `swift` et `sh`. Si un
+outil manque, la vue d’exécution affiche le message correspondant.
 
 ## Langues et autocomplétion
 
@@ -197,8 +236,10 @@ Le menu **Outils → Préférences** donne accès au parcours de configuration,
 à la langue de l’interface et aux thèmes.
 
 **Alt+Y** ouvre les thèmes avec aperçu immédiat : sombre classique, clair
-papier, Solarized sombre, Nord boréal, Dracula violet, océan bleu et contraste
-élevé. **Entrée** applique et enregistre ; **Échap** restaure le thème précédent.
+papier, Solarized sombre, Nord boréal, Dracula violet, océan bleu, contraste
+élevé et les quatre saveurs Catppuccin (Latte, Frappé, Macchiato, Mocha).
+**Entrée** applique et enregistre ; **Échap** restaure le thème précédent.
+L’alias `catppuccin` sélectionne Catppuccin Mocha en ligne de commande.
 
 ```sh
 ./gunterdown --theme nord article.md
@@ -209,14 +250,24 @@ papier, Solarized sombre, Nord boréal, Dracula violet, océan bleu et contraste
 Les palettes s’adaptent aux terminaux 256, 16 ou 8 couleurs. Les thèmes
 personnalisés se placent dans `~/.config/gunterdown/themes/`.
 
-| Réglage                     | Utilité                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| `ui.language`               | Langue de l’interface : `fr`, `en`, `ja`, `zh` ou `ko`.                        |
-| `editor.default_lang`       | Langue de repli pour la détection automatique.                                 |
-| `editor.auto_save_interval` | Intervalle d’enregistrement automatique ; `0` le désactive, valeur par défaut. |
-| `template.auto_insert`      | Insertion du modèle : `ask`, `always` ou `never`.                              |
-| `template.path`             | Chemin d’un modèle d’article personnalisé.                                     |
-| `template.author`           | Auteur utilisé dans les modèles.                                               |
+| Réglage                          | Utilité                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| `ui.language`                    | Langue de l’interface : `fr`, `en`, `ja`, `zh` ou `ko`.                        |
+| `ui.theme`                       | Thème intégré ou personnel.                                                    |
+| `ui.tree_width`                  | Largeur de l’arborescence en pourcentage (10 à 60).                            |
+| `ui.show_line_numbers`           | Afficher les numéros de ligne.                                                 |
+| `ui.show_hidden_files`           | Afficher les fichiers et dossiers cachés dans l’arborescence.                  |
+| `ui.tab_size`                    | Largeur d’une tabulation en espaces (1 à 16).                                  |
+| `ui.tree_sort`                   | Tri de l’arborescence : `alpha`, `reverse`, `mtime` ou `size`.                 |
+| `editor.default_lang`            | Langue de repli pour la détection automatique.                                 |
+| `editor.soft_wrap`               | Retour à la ligne visuel.                                                      |
+| `editor.auto_indent`             | Conserver l’indentation lors d’un retour à la ligne.                           |
+| `editor.autocompletion`          | Activer l’autocomplétion Markdown.                                             |
+| `editor.autocompletion_threshold`| Nombre de caractères avant les suggestions (1 à 100).                          |
+| `editor.auto_save_interval`      | Intervalle d’enregistrement automatique ; `0` le désactive, valeur par défaut. |
+| `template.auto_insert`           | Insertion du modèle : `ask`, `always` ou `never`.                              |
+| `template.path`                  | Chemin d’un modèle d’article personnalisé.                                     |
+| `template.author`                | Auteur utilisé dans les modèles.                                               |
 
 `GUNTERDOWN_HOME` change le répertoire de configuration, des logs et de
 récupération. `GUNTERDOWN_LANG` définit la langue d’autocomplétion au démarrage ;
@@ -241,7 +292,7 @@ Les cinq dictionnaires embarqués contiennent **225 615 entrées** :
 Ils proviennent de FrequencyWords, de Hermit Dave, corpus OpenSubtitles 2018,
 avec un complément de vocabulaire original. Leur provenance, leur révision
 figée, leurs licences et leurs sommes de contrôle sont livrées dans
-`src/gunterdown/data/dicts/`.
+`assets/data/dicts/`.
 
 Pour régénérer les dictionnaires depuis cette révision :
 
@@ -250,9 +301,8 @@ python3 scripts/update-dicts.py
 ```
 
 Cette commande de maintenance nécessite le réseau ; `--source-dir DOSSIER`
-permet de réutiliser des sources locales. Pour importer vos propres données,
-consultez le [guide de contribution](CONTRIBUER.md).
-`GUNTERDOWN_DICT_PATH` permet de choisir un autre répertoire de dictionnaires.
+permet de réutiliser des sources locales. `GUNTERDOWN_DICT_PATH` permet de
+choisir un autre répertoire de dictionnaires au lancement.
 
 Le **code est sous licence MIT** ; les **dictionnaires adaptés sont sous
 CC BY-SA 4.0**. Voir [LICENSE](LICENSE) et
@@ -260,17 +310,20 @@ CC BY-SA 4.0**. Voir [LICENSE](LICENSE) et
 
 ## Développement et documentation
 
-Les vérifications et les tests utilisent uniquement la bibliothèque standard Python.
+Les vérifications et les tests utilisent Cargo et Rust.
 
 ```sh
-make lint        # Syntaxe Python 3.9, ressources, dictionnaires et raccourcis
-make test        # Tests unitaires et parcours curses dans un pseudo-terminal
-make verify      # Vérifications, tests et construction des distributions
+make lint        # cargo check et contrôle du formatage (rustfmt)
+make test        # Tests unitaires et tests de rendu TUI
+make verify      # Vérifications, tests et construction du binaire
 ```
 
-Les modules et ressources se trouvent dans `src/gunterdown/`, les lanceurs
-dans `bin/`, les outils de construction dans `scripts/` et les tests dans
-`tests/`. La CI couvre Linux/macOS et Python 3.9/3.12/3.14.
+Le code Rust se trouve dans `src/`, les dictionnaires, manuels et modèles dans
+`assets/data/`, les icônes et l’entrée de bureau dans `assets/`, les outils de
+construction dans `scripts/` et les tests unitaires dans les modules Rust. La
+CI couvre Linux et macOS. Les scripts de maintenance des dictionnaires
+(`scripts/update-dicts.py`, `scripts/seed-dicts.py`) restent facultatifs et
+n’affectent pas l’exécution de l’application.
 
 - [Manuel d’utilisation](USAGE.md)
 - [Installation](INSTALL.md)
@@ -287,3 +340,5 @@ et la sélection rectangulaire ne sont pas implémentés. Les accents combinés
 ordinaires et la largeur CJK sont pris en charge ; les séquences emoji
 complexes ne bénéficient pas d’une segmentation complète en graphèmes.
 Les messages des outils externes restent dans leur langue d’origine.
+Le support souris de Microsoft Edit n’est pas encore repris ; l’interface
+s’en inspire pour la barre de menus, la barre d’état et les dialogues.

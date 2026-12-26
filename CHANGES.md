@@ -1,5 +1,69 @@
 # Changements
 
+## 0.10.1 — 2026-12-26
+
+- Le menu **Coding** est renommé **Code** dans la barre de menus, la palette et
+  la documentation, pour rester cohérent avec le mode Code.
+## 0.10.0 — 2026-12-26
+
+Interface inspirée de Microsoft Edit, thèmes Catppuccin et langages étendus.
+
+- Barre de menus pleine largeur, barre d’état en bas avec mode, encodage,
+  tabulations, position et nom de fichier ; suppression de la barre de titre
+  redondante.
+- Arborescence masquée par défaut, affichable avec `F9` ou `--tree`.
+- Dialogues de choix centrés et encadrés, comme les boîtes de dialogue de
+  Microsoft Edit ; menus déroulants sans titre redondant.
+- Quatre thèmes Catppuccin intégrés : Latte, Frappé, Macchiato et Mocha ;
+  `--theme catppuccin` sélectionne Mocha.
+- Mode Coding étendu à Go, Java, C#, Ruby, PHP, Lua, Kotlin, Swift, SQL, HTML,
+  CSS, JSON, YAML et TOML, en plus des langages existants.
+- Arborescence et recherche multi-fichiers étendues aux extensions de ces
+  langages ; exécution/compilation disponible quand l’outil système existe.
+- Tests de coloration, d’interface et de thèmes ; paquets Linux reconstruits.
+
+## 0.9.0 — 2026-12-26
+
+Interface et fonction Coding.
+
+- Barre de menus avec panneaux encadrés, titres, raccourcis alignés et
+  fenêtre modale plus lisible ; palettes et dialogues harmonisés.
+- Palette de commandes `Ctrl+P` : filtrage par nom, navigation clavier et
+  exécution de toutes les actions des menus.
+- Nouveau menu **Coding** et mode Code dédié (`Alt+G`) : coloration syntaxique
+  Rust, Python, C, C++, JavaScript, TypeScript, Shell et Markdown avec blocs
+  de code colorés par langage.
+- Arborescence étendue aux fichiers de code et de texte courants ; la
+  recherche multi-fichiers couvre ces fichiers.
+- Mode Code : auto-paires (parenthèses, crochets, accolades, guillemets),
+  indentation après `{ [ ( :`,
+  détection du langage à l’ouverture et choix manuel du langage.
+- Exécution/compilation `F4` : interpréteurs Python/JS/TS/Shell, compilation
+  Rust/C/C++ puis exécution, sortie dans une vue défilante, enregistrement
+  préalable proposé.
+- Impression déplacée de `Ctrl+P` à `F10` pour libérer la palette.
+- Tests de coloration, de l’arborescence de code, des auto-paires, de la
+  palette et de l’exécution ; documentation et paquets mis à jour.
+
+## 0.8.0 — 2026-12-26
+
+Portage complet de Gunterdown en Rust, tout en conservant l’interface TUI.
+
+- Binaire unique statique (cible musl) avec `ratatui`/`crossterm`, éditeur,
+  arborescence, menus, dialogues, recherche, complétion, thèmes et màJ des
+  raccourcis. L’ancien module Python a été retiré.
+- Données embarquées à la compilation : dictionnaires gzip, manuels, modèle
+  d’article et logo. Chemins de configuration, de récupération et variables
+  `GUNTERDOWN_*` conservés.
+- Le logo `gunterdown.png` devient le logo de l’application : art demi-blocs
+  (avec repli monochrome) sur l’accueil et la fenêtre À propos, icônes hicolor
+  et entrée de bureau dans `assets/`.
+- Paquetage Linux : scripts de construction `.deb`, `.rpm` et `.AppImage`,
+  installateur local avec bureau, icônes et page de manuel.
+- Tests Rust des modules et de l’interface de rendu (`TestBackend` et entrées
+  scriptées) ; CI Linux/macOS avec formatage, tests et construction.
+- Documentation, manuel, page de manuel et licences adaptés au portage Rust.
+
 ## Nom du projet et thèmes
 
 - Nom unique `gunterdown` pour le module Python, les lanceurs, les paquets,

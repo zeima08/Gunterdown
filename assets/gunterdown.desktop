@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Gunterdown
+GenericName=Markdown Editor
+Comment=Éditeur Markdown multilingue pour terminal
+Exec=gunterdown %F
+Icon=gunterdown
+Terminal=true
+Categories=Utility;TextEditor;
+MimeType=text/markdown;text/plain;
+StartupNotify=false

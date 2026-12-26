@@ -1,6 +1,6 @@
 # Gunterdown — Manuel d’utilisation
 
-Version **0.7.0**.
+Version **0.10.1**.
 
 Dans l’application, appuyez sur **F1** pour consulter le manuel, sur **Alt+H**
 pour afficher les raccourcis actifs ou sur **F2** pour ouvrir les menus.
@@ -34,7 +34,8 @@ gunterdown [options] [fichier ou dossier]
 | `-l fr\|en\|ja\|zh\|ko\|auto` | langue d'autocomplétion |
 | `--ui-lang fr\|en\|ja\|zh\|ko` | langue de l'interface (indépendante) |
 | `--no-lang ja,zh,ko` | désactiver des dictionnaires |
-| `--no-tree, --no-color` | présentation compacte / monochrome |
+| `--tree` | afficher l’arborescence au démarrage (F9 pour basculer) |
+| `--no-color` | monochrome |
 | `--template FICHIER` | template alternatif |
 | `--diagnostics, --version, --help` | informations sans interface |
 | `--theme NOM` | Choisir le thème au lancement. |
@@ -86,7 +87,8 @@ Sans arbre, Tab insère des espaces si aucune suggestion n'est affichée.
 
 | Raccourci | Action |
 | --- | --- |
-| `F2` | menus |
+| `F2` | menus encadrés |
+| `Ctrl+P` | palette de commandes filtrable |
 | `Gauche/Droite` | changer de menu |
 | `Haut/Bas` | action |
 | `Entrée` | valider |
@@ -98,6 +100,35 @@ Sans arbre, Tab insère des espaces si aucune suggestion n'est affichée.
 Les listes et le manuel se parcourent aussi avec PageUp/PageDown.
 Une fermeture d'un buffer modifié propose enregistrer/abandonner/annuler.
 Les conflits de modifications sur disque demandent confirmation.
+
+La palette `Ctrl+P` filtre toutes les actions par leur nom, puis `Entrée`
+exécute l'action sélectionnée. `Échap` ferme la palette.
+
+## Mode Code
+
+Le menu **Code** et le raccourci `Alt+G` basculent entre l'édition Markdown
+et le mode Code. À l'ouverture d'un fichier `.rs`, `.py`, `.c`, `.cpp`, `.js`,
+`.ts`, `.sh` ou autre fichier de code, le mode est choisi automatiquement.
+
+| Raccourci | Action |
+| --- | --- |
+| `Alt+G` | basculer Markdown / mode Code |
+| `F4` | enregistrer si nécessaire, exécuter ou compiler le fichier courant |
+| `Ctrl+P` | palette de commandes (dont Code) |
+
+Langages colorés : Rust, Python, C, C++, JavaScript, TypeScript, Go, Java,
+C#, Ruby, PHP, Lua, Kotlin, Swift, Shell, SQL, HTML, CSS, JSON, YAML, TOML et
+Markdown (avec blocs de code). En mode Code, les parenthèses, crochets,
+accolades et guillemets s'auto-pairent ; `Entrée` indente après `{`, `[`, `(`
+ou `:`. L'arborescence affiche les fichiers de code et de texte courants ;
+elle est masquée par défaut et s'ouvre avec `F9` ou `--tree`.
+
+`F4` exécute Python, JavaScript, TypeScript, Shell, Ruby, PHP, Lua, Go, Java,
+Kotlin, Swift et C# avec l'outil disponible, compile Rust avec `rustc`, C avec
+`cc`/`gcc`/`clang` et C++ avec `c++`/`g++`/`clang++`, puis affiche la sortie.
+SQL, HTML, CSS, JSON, YAML, TOML et Markdown sont colorés mais pas exécutés.
+Le fichier doit être enregistré au préalable. Les commandes et outils manquants
+sont signalés dans la vue.
 
 ## Rédaction Markdown
 
@@ -143,10 +174,12 @@ En regex, le remplacement accepte les groupes `\1`, `\2`, etc.
 
 ### Recherche dans plusieurs fichiers
 
-Menu Recherche > Multi-fichiers : fichiers .md/.markdown sous la racine,
+Menu Recherche > Multi-fichiers : fichiers Markdown, texte et code sous la racine,
 dossiers cachés et liens symboliques exclus, 1000 résultats maximum.
 
 ## Arborescence
+
+L’arborescence est masquée par défaut ; `F9` ou `--tree` l’affiche.
 
 | Raccourci | Action |
 | --- | --- |
@@ -207,10 +240,12 @@ Alt+Z : mode focus ; Alt+W : retour visuel ; Alt+# : numéros de ligne
 
 ### Choisir un thème
 
-Alt+Y ou Outils > Thèmes : aperçu immédiat des 7 palettes.
+Alt+Y ou Outils > Thèmes : aperçu immédiat des 11 palettes.
 ↑/↓ : prévisualiser ; Entrée : appliquer et sauvegarder ; Échap : annuler.
-dark, light, solarized, nord, dracula, ocean, contrast.
---theme NOM : choisir au lancement ; palettes adaptées à 8/16/256 couleurs.
+dark, light, solarized, nord, dracula, ocean, contrast, catppuccin-latte,
+catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha.
+L’alias `catppuccin` sélectionne Mocha. `--theme NOM` choisit au lancement ;
+palettes adaptées à 8/16/256 couleurs.
 Thèmes personnels : `GUNTERDOWN_HOME/themes/nom.json` (indices 0 à 255).
 
 Menu Outils > Préférences : thèmes, langue de l'interface
@@ -223,7 +258,7 @@ Menu Outils > Changer dossier : modifier la racine de l'arbre
 | `F6` | régénérer un aperçu HTML temporaire, à ouvrir dans un navigateur |
 | `Ctrl+E` | exporter HTML (interne), EPUB (pandoc), PDF (pandoc + xelatex) |
 | `F8` | liste des mots inconnus via aspell (fr/en) |
-| `Ctrl+P` | impression du texte via lpr, après confirmation |
+| `F10` | impression du texte via lpr, après confirmation |
 
 Les fichiers d'aperçu sont supprimés à la fermeture de l'application.
 Le convertisseur HTML interne gère titres/listes/emphases/liens/code,
@@ -256,7 +291,7 @@ Sauvegarde/abandon explicite supprime la copie ; purge après 30 jours.
 
 ## Limites et dépannage
 
-Python 3.9+, UTF-8, Unix/macOS/BSD/WSL, curses nécessaire.
+Rust 1.75+ pour compiler ; binaire statique dans les paquets Linux. UTF-8, Linux/macOS.
 Messages techniques des outils externes conservés dans leur langue d’origine.
 Pas de split, onglets visuels, sélection rectangulaire, synchronisation
 du presse-papiers système ou surveillance automatique d'aperçu.

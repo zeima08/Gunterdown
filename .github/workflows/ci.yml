@@ -5,14 +5,14 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python: ['3.9', '3.12', '3.14']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: ${{ matrix.python }}
-      - run: make verify
-      - run: python -m venv /tmp/gunterdown-verify
-      - run: /tmp/gunterdown-verify/bin/python -m pip install --no-deps dist/gunterdown-0.7.0-py3-none-any.whl
-      - run: /tmp/gunterdown-verify/bin/gunterdown --version
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+      - run: cargo test --all-targets
+      - run: cargo build --release
+      - run: ./target/release/gunterdown --version
+      - run: GUNTERDOWN_HOME=/tmp/gunterdown-config ./target/release/gunterdown --diagnostics

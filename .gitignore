@@ -1,10 +1,9 @@
 __pycache__/
 *.py[cod]
-.venv/
-.pytest_cache/
-.coverage
+/target/
+/.tools/
+/dist/
 htmlcov/
-build/
-dist/
+.coverage
 *.egg-info/
 /Context/

@@ -1,0 +1,78 @@
+[package]
+name = "gunterdown"
+version = "0.10.1"
+edition = "2021"
+rust-version = "1.75"
+description = "Éditeur Markdown multilingue pour terminal"
+license = "MIT"
+authors = ["Zeima"]
+
+[[bin]]
+name = "gunterdown"
+path = "src/main.rs"
+
+[lib]
+name = "gunterdown"
+path = "src/lib.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+regex = "1"
+unicode-width = "0.2"
+unicode-normalization = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+
+[package.metadata.deb]
+maintainer = "Zeima"
+copyright = "2026, Zeima"
+license-file = ["LICENSE"]
+section = "editors"
+priority = "optional"
+depends = "libc6"
+extended-description = """Éditeur Markdown multilingue pour terminal.
+Édition, arborescence de fichiers, complétion FR/EN/JA/ZH/KO, thèmes,
+export HTML/EPUB/PDF et récupération après incident."""
+assets = [
+  ["target/release/gunterdown", "usr/bin/gunterdown", "755"],
+  ["assets/gunterdown.desktop", "usr/share/applications/gunterdown.desktop", "644"],
+  ["assets/icons/gunterdown-512.png", "usr/share/icons/hicolor/512x512/apps/gunterdown.png", "644"],
+  ["assets/icons/gunterdown-256.png", "usr/share/icons/hicolor/256x256/apps/gunterdown.png", "644"],
+  ["assets/icons/gunterdown-128.png", "usr/share/icons/hicolor/128x128/apps/gunterdown.png", "644"],
+  ["assets/icons/gunterdown-64.png", "usr/share/icons/hicolor/64x64/apps/gunterdown.png", "644"],
+  ["assets/icons/gunterdown-48.png", "usr/share/icons/hicolor/48x48/apps/gunterdown.png", "644"],
+  ["assets/icons/gunterdown-32.png", "usr/share/icons/hicolor/32x32/apps/gunterdown.png", "644"],
+  ["man/gunterdown.1", "usr/share/man/man1/gunterdown.1", "644"],
+  ["LICENSE", "usr/share/doc/gunterdown/LICENSE", "644"],
+  ["THIRD_PARTY_LICENSES", "usr/share/doc/gunterdown/THIRD_PARTY_LICENSES", "644"],
+  ["assets/data/dicts/CC-BY-SA-4.0.txt", "usr/share/doc/gunterdown/CC-BY-SA-4.0.txt", "644"],
+]
+
+[package.metadata.generate-rpm]
+name = "gunterdown"
+summary = "Éditeur Markdown multilingue pour terminal"
+license = "MIT"
+url = "https://github.com/zeima08/Gunterdown"
+assets = [
+  { source = "target/release/gunterdown", dest = "/usr/bin/gunterdown", mode = "755" },
+  { source = "assets/gunterdown.desktop", dest = "/usr/share/applications/gunterdown.desktop", mode = "644" },
+  { source = "assets/icons/gunterdown-512.png", dest = "/usr/share/icons/hicolor/512x512/apps/gunterdown.png", mode = "644" },
+  { source = "assets/icons/gunterdown-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/gunterdown.png", mode = "644" },
+  { source = "assets/icons/gunterdown-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/gunterdown.png", mode = "644" },
+  { source = "assets/icons/gunterdown-64.png", dest = "/usr/share/icons/hicolor/64x64/apps/gunterdown.png", mode = "644" },
+  { source = "assets/icons/gunterdown-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/gunterdown.png", mode = "644" },
+  { source = "assets/icons/gunterdown-32.png", dest = "/usr/share/icons/hicolor/32x32/apps/gunterdown.png", mode = "644" },
+  { source = "man/gunterdown.1", dest = "/usr/share/man/man1/gunterdown.1", mode = "644" },
+  { source = "LICENSE", dest = "/usr/share/doc/gunterdown/LICENSE", mode = "644" },
+  { source = "THIRD_PARTY_LICENSES", dest = "/usr/share/doc/gunterdown/THIRD_PARTY_LICENSES", mode = "644" },
+  { source = "assets/data/dicts/CC-BY-SA-4.0.txt", dest = "/usr/share/doc/gunterdown/CC-BY-SA-4.0.txt", mode = "644" },
+]

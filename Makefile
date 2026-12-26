@@ -1,23 +1,29 @@
-PYTHON ?= python3
-.PHONY: run test lint format build build-pypi build-deb verify
-run:
+CARGO ?= cargo
+TARGET ?=
+CARGO_TARGET = $(if $(TARGET),--target $(TARGET),)
+
+.PHONY: run build test lint format packages verify clean
+
+run: build
 	./gunterdown
 
+build:
+	$(CARGO) build --release $(CARGO_TARGET)
+
 test:
-	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -v
+	$(CARGO) test $(CARGO_TARGET)
 
 lint:
-	$(PYTHON) -m compileall -q src tests scripts
-	$(PYTHON) scripts/check.py
+	$(CARGO) check $(CARGO_TARGET) --all-targets
+	$(CARGO) fmt --all -- --check
 
 format:
-	$(PYTHON) -m black src tests scripts
-	$(PYTHON) -m isort src tests scripts
+	$(CARGO) fmt --all
 
-build build-pypi:
-	$(PYTHON) scripts/build.py
-
-build-deb:
-	./scripts/build-deb.sh
+packages:
+	TARGET=$(TARGET) ./scripts/build-packages.sh
 
 verify: lint test build
+
+clean:
+	$(CARGO) clean

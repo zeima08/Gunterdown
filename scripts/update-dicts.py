@@ -14,7 +14,7 @@ from pathlib import Path
 
 REF = "525f9b560de45753a5ea01069454e72e9aa541c6"
 BASE = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/" + REF
-ROOT = Path(__file__).resolve().parents[1] / "src/gunterdown/data/dicts"
+ROOT = Path(__file__).resolve().parents[1] / "assets/data/dicts"
 SOURCES = {lang: f"content/2018/{code}/{code}_{'full' if lang == 'ja' else '50k'}.txt"
            for lang, code in [("fr", "fr"), ("en", "en"), ("ja", "ja"),
                               ("zh", "zh_cn"), ("ko", "ko")]}

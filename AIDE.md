@@ -1,4 +1,4 @@
-Gunterdown — Manuel de la version 0.7.0
+Gunterdown — Manuel de la version 0.10.1
 
 DÉMARRAGE
   gunterdown [options] [fichier ou dossier]
@@ -7,7 +7,7 @@ DÉMARRAGE
   -l fr|en|ja|zh|ko|auto : langue d'autocomplétion
   --ui-lang fr|en|ja|zh|ko : langue de l'interface (indépendante)
   --no-lang ja,zh,ko : désactiver des dictionnaires
-  --no-tree, --no-color : présentation compacte / monochrome
+  --tree : afficher l’arborescence au démarrage ; --no-color : monochrome
   --template FICHIER : template alternatif
   --diagnostics, --version, --help : informations sans interface
 
@@ -29,12 +29,23 @@ DÉMARRAGE
   Sans arbre, Tab insère des espaces si aucune suggestion n'est affichée.
 
 MENUS ET AIDE
-  F2 : menus ; Gauche/Droite : changer de menu ; Haut/Bas : action
+  F2 : menus encadrés ; Ctrl+P : palette de commandes
+  Gauche/Droite : changer de menu ; Haut/Bas : action
   Entrée : valider ; Échap : annuler ou revenir
   F1 : manuel ; Alt+H : raccourcis actifs ; F12 : à propos
   Les listes et le manuel se parcourent aussi avec PageUp/PageDown.
   Une fermeture d'un buffer modifié propose enregistrer/abandonner/annuler.
   Les conflits de modifications sur disque demandent confirmation.
+
+CODING
+  Alt+G : basculer Markdown / mode Code
+  F4 : enregistrer si nécessaire, exécuter ou compiler
+  Langages : Rust, Python, C, C++, JavaScript, TypeScript, Go, Java, C#,
+  Ruby, PHP, Lua, Kotlin, Swift, Shell, SQL, HTML, CSS, JSON, YAML, TOML,
+  Markdown. Coloration, auto-paires, indentation après { [ ( :.
+  Python/JS/TS/Shell/Ruby/PHP/Lua/Go/Java/Kotlin/Swift/C# sont interprétés ;
+  Rust/C/C++ sont compilés puis exécutés. La sortie s'affiche dans une vue
+  défilante.
 
 ARTICLE
   Alt+T : template complet, avec titre, tags et résumé
@@ -58,11 +69,11 @@ RECHERCHE
   Ctrl+\ : remplacer ; choix toutes/première/section courante
   En regex, le remplacement accepte les groupes \1, \2, etc.
   Ctrl+G : atteindre ligne ; F3 : aller à un titre
-  Menu Recherche > Multi-fichiers : fichiers .md/.markdown sous la racine,
+  Menu Recherche > Multi-fichiers : fichiers Markdown, texte et code,
   dossiers cachés et liens symboliques exclus, 1000 résultats maximum.
 
 ARBORESCENCE
-  F9 : afficher/masquer ; Tab : basculer le focus
+  Masquée par défaut ; F9 ou --tree : afficher ; Tab : basculer le focus
   Haut/Bas : sélection ; Droite/Entrée : déplier/replier un dossier
   Gauche : replier ou changer la racine vers le parent
   Entrée sur fichier : ouvrir sans perdre les autres buffers
@@ -100,13 +111,14 @@ OUTILS
   Le convertisseur HTML interne gère titres/listes/emphases/liens/code,
   mais pas les tableaux GFM ni l'ensemble des extensions Markdown.
   F8 : liste des mots inconnus via aspell (fr/en)
-  Ctrl+P : impression du texte via lpr, après confirmation
+  F10 : impression du texte via lpr, après confirmation
   Menu Fichier > Importer : txt ; org/rst via pandoc
   Alt+U : langue de l'interface ; choix sauvegardé immédiatement.
   Interface et manuel FR/EN/JA/ZH/KO, indépendants de la complétion.
-  Alt+Y ou Outils > Thèmes : aperçu immédiat des 7 palettes.
+  Alt+Y ou Outils > Thèmes : aperçu immédiat des 11 palettes.
   ↑/↓ : prévisualiser ; Entrée : appliquer et sauvegarder ; Échap : annuler.
-  dark, light, solarized, nord, dracula, ocean, contrast.
+  dark, light, solarized, nord, dracula, ocean, contrast, catppuccin-latte,
+  catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha (alias catppuccin).
   --theme NOM : choisir au lancement ; palettes adaptées à 8/16/256 couleurs.
   Thèmes personnels : GUNTERDOWN_HOME/themes/nom.json (indices 0 à 255).
   Menu Outils > Préférences : thèmes, langue de l'interface
@@ -127,7 +139,7 @@ CONFIGURATION ET RÉCUPÉRATION
   Sauvegarde/abandon explicite supprime la copie ; purge après 30 jours.
 
 LIMITES
-  Python 3.9+, UTF-8, Unix/macOS/BSD/WSL, curses nécessaire.
+  Rust 1.75+ pour compiler ; binaire statique dans les paquets Linux. UTF-8, Linux/macOS.
   Messages techniques des outils externes conservés dans leur langue d’origine.
   Pas de split, onglets visuels, sélection rectangulaire, synchronisation
   du presse-papiers système ou surveillance automatique d'aperçu.

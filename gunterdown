@@ -1,3 +1,12 @@
 #!/bin/sh
-# Run Gunterdown from this source directory.
-exec python3 "$(dirname "$0")/bin/gunterdown.py" "$@"
+# Run Gunterdown from this source checkout.
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+for binary in \
+    "$dir/target/x86_64-unknown-linux-musl/release/gunterdown" \
+    "$dir/target/release/gunterdown"; do
+    if [ -x "$binary" ]; then
+        exec "$binary" "$@"
+    fi
+done
+echo "Gunterdown n'est pas construit. Exécutez : cargo build --release" >&2
+exit 1
